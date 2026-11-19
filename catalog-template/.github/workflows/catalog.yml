@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: head }
       - uses: actions/checkout@v4
-        with: { path: base, ref: "${{ github.event.pull_request.base.sha || github.event.before }}" }
+        if: github.event_name == 'pull_request'
+        with: { path: base, ref: "${{ github.event.pull_request.base.sha }}" }
       - uses: actions/checkout@v4
         with:
           repository: buchochelliq-labs/community-hub
