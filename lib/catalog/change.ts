@@ -15,7 +15,7 @@ export interface Flag {
   code:
     | "new-listing" | "listing-change" | "delist" | "tier-raise" | "official-unverified"
     | "new-namespace" | "namespace-change" | "membership" | "verify-namespace" | "lookalike-name"
-    | "recommendation" | "versions-added" | "yank" | "tags-vocabulary";
+    | "recommendation" | "versions-added" | "yank" | "tags-vocabulary" | "legacy-import";
   /** The namespace whose people may approve (for maintainer/owner flags). */
   namespace: string;
   needs: Approver;
@@ -96,7 +96,17 @@ export function checkChange(before: Content, after: Content, opts: ChangeOptions
     if (!old) {
       flag({ code: "new-listing", namespace: ns, needs: "maintainer", message: `new listing ${ref}` });
       if (rank(e.tool.tier) > 0) flag({ code: "tier-raise", namespace: ns, needs: "moderator", message: `${ref} is listed as ${e.tool.tier}` });
-      if (e.tool.versions.length && !opts.fromReleaseSync) err(lockPath(ns, e.tool.id), "only the release sync writes lock files");
+      if (e.tool.versions.length && !opts.fromReleaseSync) {
+        // Taking over an existing registry: its versions come in as `legacy`,
+        // only in a namespace this same change creates (which a moderator
+        // approves anyway), and only with a moderator's approval.
+        const newNamespace = !before.namespaces.has(ns);
+        if (newNamespace && e.tool.versions.every((v) => v.legacy === true)) {
+          flag({ code: "legacy-import", namespace: ns, needs: "moderator", message: `${ref}: ${e.tool.versions.length} version(s) imported from an existing registry, unvetted` });
+        } else {
+          err(lockPath(ns, e.tool.id), "only the release sync writes lock files (imported legacy versions are allowed only in a new namespace)");
+        }
+      }
       continue;
     }
     if (rank(e.tool.tier) > rank(old.tool.tier)) {

@@ -89,6 +89,21 @@ describe("checkChange", () => {
     expect(r.flags.map((x) => x.code).sort()).toEqual(["lookalike-name", "new-namespace"]);
   });
 
+  it("imports a registry's versions as legacy only into a new namespace, with a moderator", async () => {
+    const empty = await load(new Map());
+    const r = checkChange(empty, content);
+    expect(r.issues).toEqual([]);
+    expect(r.flags.filter((f) => f.code === "legacy-import")).toHaveLength(82);
+    expect(requiredApprovers(r.flags)).toBe("moderator");
+
+    // ...but not into a namespace that already exists.
+    const f = clone(files);
+    f.delete("namespaces/rs-rich/tools/dusk.yaml");
+    f.delete(lock);
+    const r2 = checkChange(await load(f), content);
+    expect(r2.issues.map((i) => i.message)).toEqual([expect.stringMatching(/only in a new namespace/)]);
+  });
+
   it("needs an owner to change who maintains a namespace", async () => {
     const f = clone(files);
     f.set("namespaces/rs-rich/namespace.yaml", files.get("namespaces/rs-rich/namespace.yaml")! + "maintainers:\n  - someone\n");
