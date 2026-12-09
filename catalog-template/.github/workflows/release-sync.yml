@@ -1,0 +1,45 @@
+# Git is the master history of versions: every few hours, find new SemVer
+# tags with GitHub Releases in the listed tools' repos, vet them, and open a
+# pull request appending them to the lock files.
+name: release-sync
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: catalog }
+      - uses: actions/checkout@v4
+        with:
+          repository: buchochelliq-labs/community-hub
+          ref: main
+          path: hub
+          token: ${{ secrets.HUB_REPO_TOKEN }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: hub
+      - name: Sync releases
+        id: sync
+        working-directory: hub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run -s catalog -- sync ../catalog | tee ../sync.log
+      - name: Open a pull request
+        working-directory: catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          branch="release-sync/$(date -u +%Y%m%d%H%M)"
+          git switch -c "$branch"
+          git -c user.name="hub-release-sync" -c user.email="hub-release-sync@users.noreply.github.com" \
+            commit -am "Add vetted versions from tags" -m "$(grep ': + ' ../sync.log)"
+          git push origin "$branch"
+          gh pr create --title "Release sync: new versions" --body-file ../sync.log --label release-sync
