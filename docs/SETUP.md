@@ -33,9 +33,8 @@ npm run catalog -- validate ../hub-catalog
 
 Commit and push.
 
-The catalog's workflows check out this repository (`marketplace`) to run
-the validator. Because this repository is private, add a `HUB_REPO_TOKEN`
-secret: a fine-grained token with read access to `marketplace` only.
+The catalog's workflows check out this repository (`marketplace`, which is
+public) at `main` to run the validator. They need no token for it.
 
 **Branch protection on `main`:**
 

@@ -24,7 +24,6 @@ jobs:
           # Pin to a released commit of the hub's validator.
           ref: main
           path: hub
-          token: ${{ secrets.HUB_REPO_TOKEN }}
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
