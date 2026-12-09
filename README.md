@@ -1,7 +1,10 @@
-# Community Hub
+# Marketplace
 
-A community hub for tools and ideas: a marketplace first, with pages,
-developer diaries and discussion to follow. It is built to be generic: fork
+The Buchochelliq Labs marketplace: tools and plugins from every project,
+with versions, reviews, ratings and downloads. Announcements, articles, blogs
+and developer diaries live on the separate
+[community hub](https://github.com/buchochelliq-labs/community-hub). It is
+built to be generic: fork
 it, change `hub.config.ts`, and point it at your own catalog. It replaces the
 catalogs of the buchochelliq-labs marketplaces
 ([intentumdiff-registry](https://github.com/buchochelliq-labs/intentumdiff-registry),
@@ -38,7 +41,15 @@ security).
 | GitHub App: webhooks → submissions, `hub/review` status, merge, reindex; GitHub reviews count as hub reviews | done; not yet run against GitHub |
 | JSON API (`/api/v1/tools`), ecosystem feeds (`/feeds/<id>/…`), README badges (`/badge/<ns>/<id>`) | done |
 | Deployment: catalog repo, Supabase, GitHub App, Vercel | waiting on you — [docs/SETUP.md](docs/SETUP.md) |
-| Pages, developer diaries, discussions | later, on the same catalog/index split |
+
+## Hosting
+
+Not deployed yet; `docs/SETUP.md` describes Vercel. The app renders pages per
+request from Postgres, so moving it to Cloudflare Workers is not a
+configuration change: it needs the OpenNext Cloudflare adapter, Hyperdrive
+to reach Postgres, and likely the paid Workers plan for CPU time. Netlify
+and Docker setups were drafted in community-hub PR #1
+(`claude/nice-dirac-6ypyw2`) if you want them.
 
 ## Development
 

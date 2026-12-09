@@ -1,4 +1,4 @@
-# Setting up a hub
+# Setting up the marketplace
 
 You need four things, in this order:
 
@@ -33,9 +33,9 @@ npm run catalog -- validate ../hub-catalog
 
 Commit and push.
 
-The catalog's workflows check out this repository (`community-hub`) to run
+The catalog's workflows check out this repository (`marketplace`) to run
 the validator. Because this repository is private, add a `HUB_REPO_TOKEN`
-secret: a fine-grained token with read access to `community-hub` only.
+secret: a fine-grained token with read access to `marketplace` only.
 
 **Branch protection on `main`:**
 

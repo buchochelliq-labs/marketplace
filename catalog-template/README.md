@@ -1,6 +1,6 @@
 # Hub catalog
 
-The listings of the [community hub](https://github.com/buchochelliq-labs/community-hub):
+The listings of the [marketplace](https://github.com/buchochelliq-labs/marketplace):
 every namespace, tool and version, as YAML, under change control. The hub's
 website indexes this repository and serves search over it. The ecosystems'
 own registries (IntentumDiff's `registry.yaml`, rs-rich's signed index) are

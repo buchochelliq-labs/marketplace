@@ -13,10 +13,10 @@ export const hubConfig: HubConfig & {
   reservedNamespaces: string[];
 } = {
   schema_version: 1,
-  name: "Buchochelliq Labs Hub",
+  name: "Buchochelliq Labs Marketplace",
   tagline: "Tools, plugins and ideas from the Buchochelliq Labs community.",
   description:
-    "A community hub: a marketplace for tools and plugins across projects, with reviews, ratings and discussion.",
+    "A marketplace for tools and plugins across Buchochelliq Labs projects, with reviews, ratings and downloads.",
   base_url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   featuredBy: "buchochelliq-labs",
   reservedNamespaces: ["admin", "api", "hub", "official", "staff", "support", "new", "settings", "feeds"],

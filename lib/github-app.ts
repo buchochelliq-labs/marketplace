@@ -42,7 +42,7 @@ export async function catalogGithub(): Promise<GithubClient> {
   if (cached && cached.expires > Date.now() + 60_000) return { fetch, token: cached.token };
   const { owner, repo } = catalogRepo();
   const jwt = appJwt(appId, key);
-  const h = { authorization: `Bearer ${jwt}`, accept: "application/vnd.github+json", "user-agent": "community-hub" };
+  const h = { authorization: `Bearer ${jwt}`, accept: "application/vnd.github+json", "user-agent": "buchochelliq-marketplace" };
   const inst = await fetch(`https://api.github.com/repos/${owner}/${repo}/installation`, { headers: h });
   if (!inst.ok) throw new Error(`the GitHub App is not installed on ${owner}/${repo} (HTTP ${inst.status})`);
   const { id } = (await inst.json()) as { id: number };

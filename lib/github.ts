@@ -18,7 +18,7 @@ const MAX_BYTES = 256 * 1024 * 1024;
 const TIMEOUT_MS = 60_000;
 
 function headers(gh: GithubClient, extra: Record<string, string> = {}): Record<string, string> {
-  const h: Record<string, string> = { "user-agent": "community-hub", accept: "application/vnd.github+json", ...extra };
+  const h: Record<string, string> = { "user-agent": "buchochelliq-marketplace", accept: "application/vnd.github+json", ...extra };
   if (gh.token) h.authorization = `Bearer ${gh.token}`;
   return h;
 }
@@ -88,7 +88,7 @@ export async function readAtCommit(gh: GithubClient, owner: string, repo: string
 
 /** Downloads a file and hashes it, refusing anything over the size cap. */
 export async function digestUrl(gh: GithubClient, url: string): Promise<{ sha256: string; size: number }> {
-  const res = await gh.fetch(url, { redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { "user-agent": "community-hub" } });
+  const res = await gh.fetch(url, { redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { "user-agent": "buchochelliq-marketplace" } });
   if (!res.ok || !res.body) throw new GithubError(`download ${url}: HTTP ${res.status}`, res.status);
   const hash = createHash("sha256");
   let size = 0;

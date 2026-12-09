@@ -1,7 +1,7 @@
-# Community Hub — architecture
+# Marketplace — architecture
 
-A generic community hub: a marketplace for tools first, then pages, developer
-diaries and discussion. It replaces the *catalogs* of the per-project
+A generic marketplace for tools. (Announcements, articles and diaries are
+the separate community hub.) It replaces the *catalogs* of the per-project
 marketplaces in buchochelliq-labs (intentumdiff-registry, rs-rich-marketplace)
 without changing what their clients fetch.
 

@@ -17,7 +17,7 @@ jobs:
         with: { path: catalog }
       - uses: actions/checkout@v4
         with:
-          repository: buchochelliq-labs/community-hub
+          repository: buchochelliq-labs/marketplace
           ref: main
           path: hub
           token: ${{ secrets.HUB_REPO_TOKEN }}

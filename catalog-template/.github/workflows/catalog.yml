@@ -20,7 +20,7 @@ jobs:
         with: { path: base, ref: "${{ github.event.pull_request.base.sha }}" }
       - uses: actions/checkout@v4
         with:
-          repository: buchochelliq-labs/community-hub
+          repository: buchochelliq-labs/marketplace
           # Pin to a released commit of the hub's validator.
           ref: main
           path: hub
