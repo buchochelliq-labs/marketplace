@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Design tokens. Components use these names only (bg-surface, text-muted,
+   border-line, ...), so a fork restyles the hub by editing this block. */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f0ec;
+  --line: #e2e2dc;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --accent: #3b5bdb;
+  --accent-soft: #e7ecff;
+  --accent-fg: #ffffff;
+  --good: #2f9e44;
+  --good-soft: #e3f6e7;
+  --warn: #b35c00;
+  --warn-soft: #fff1df;
+  --bad: #c92a2a;
+  --bad-soft: #ffe5e5;
+  --star: #f59f00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --surface: #1b1b1a;
+    --surface-2: #242423;
+    --line: #333331;
+    --text: #ededea;
+    --muted: #a0a09a;
+    --accent: #7d95ff;
+    --accent-soft: #232a48;
+    --accent-fg: #0d1020;
+    --good: #69db7c;
+    --good-soft: #1c3322;
+    --warn: #ffa94d;
+    --warn-soft: #3a2a14;
+    --bad: #ff8787;
+    --bad-soft: #3d1d1d;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-star: var(--star);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+a { color: inherit; }
+.link { color: var(--accent); }
+.link:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--line); background: var(--surface);
+  border-radius: .5rem; padding: .375rem .75rem; font-size: .875rem; font-weight: 500; line-height: 1.25rem;
+  transition: background-color .15s, border-color .15s;
+}
+.btn:hover { background: var(--surface-2); }
+.btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+.btn-danger { color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
+.input {
+  width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: .5rem;
+  padding: .5rem .75rem; font-size: .875rem;
+}
+.input:focus, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.label { display: block; font-size: .8125rem; font-weight: 600; margin-bottom: .25rem; }
+.hint { font-size: .75rem; color: var(--muted); margin-top: .25rem; }
+.code { font-family: var(--font-mono); font-size: .8125rem; }
